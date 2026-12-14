@@ -6,7 +6,9 @@
 
 package org.lineageos.mediatek.incallservice;
 
+import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
+import android.media.AudioSystem;
 
 import android.telephony.TelephonyManager;
 import android.telephony.TelephonyCallback;
@@ -25,7 +27,9 @@ public class CallStateListener extends TelephonyCallback implements TelephonyCal
     public void onCallStateChanged(int state) {
         if (state == TelephonyManager.CALL_STATE_OFFHOOK || state == TelephonyManager.CALL_STATE_RINGING) {
             Log.d(LOG_TAG, "CallStateListener: CALL_STATE_OFFHOOK, setting gain.");
-            GainUtils.setGainLevel(mAudioManager.getStreamVolume(AudioManager.STREAM_VOICE_CALL));
+            AudioDeviceInfo callDevice = mAudioManager.getCommunicationDevice();
+            int volumeIndex = mAudioManager.getStreamVolume(AudioManager.STREAM_VOICE_CALL);
+            GainUtils.setGainLevel(callDevice, volumeIndex, AudioSystem.STREAM_VOICE_CALL);
         }
     }
 }

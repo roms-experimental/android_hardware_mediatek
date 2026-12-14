@@ -29,11 +29,24 @@ public class GainUtils {
     }
 
     /**
+     * Sets the gain level for a given audio device.
+     * @param device The audio device to set the gain level for, or null to default to earpiece.
+     * @param gainIndex The gain level to set.
+     * @param streamType The stream type to set the gain level for.
+     */
+    public static void setGainLevel(AudioDeviceInfo device, int gainIndex, int streamType) {
+        int audioDevice = (device != null && device.getPort() != null)
+                ? device.getPort().type()
+                : AudioSystem.DEVICE_OUT_EARPIECE;
+        setGainLevel(audioDevice, gainIndex, streamType);
+    }
+
+    /**
      * Sets the gain level for built-in earpiece and bluetooth SCO devices.
      * @param gainIndex The gain level to set.
      */
     public static void setGainLevel(int gainIndex) {
-        GainUtils.setGainLevel(AudioDeviceInfo.TYPE_BUILTIN_EARPIECE, gainIndex, AudioSystem.STREAM_VOICE_CALL);
-        GainUtils.setGainLevel(AudioDeviceInfo.TYPE_BLUETOOTH_SCO, gainIndex, AudioSystem.STREAM_VOICE_CALL);
+        GainUtils.setGainLevel(AudioSystem.DEVICE_OUT_EARPIECE, gainIndex, AudioSystem.STREAM_VOICE_CALL);
+        GainUtils.setGainLevel(AudioSystem.DEVICE_OUT_BLUETOOTH_SCO, gainIndex, AudioSystem.STREAM_VOICE_CALL);
     }
 }
